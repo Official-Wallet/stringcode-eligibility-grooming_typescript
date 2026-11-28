@@ -1,0 +1,17 @@
+{
+  "name": "prl-typescript",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev":"tsc day2\\VALID_PALINDROME\\valid_palindrome.ts && node day2\\VALID_PALINDROME\\valid_palindrome.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "typescript": "^6.0.3"
+  }
+}
