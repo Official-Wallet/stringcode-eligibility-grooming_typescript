@@ -4,8 +4,6 @@
 // - Input: [10, 5, 20, 8, 20, 15]
 // - Expected output: 15
 
-export {}
-
 
 function locate_sec_largest(arr: number[]){
 

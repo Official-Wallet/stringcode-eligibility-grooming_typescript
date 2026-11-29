@@ -5,8 +5,6 @@
 // - Input: [0, 1, 0, 3, 12, 0, 5]
 // - Expected output: [1, 3, 12, 5, 0, 0, 0]
 
-export {}
-
 function move_zeros_to_end(arr: number[]){
 
     let zeros: number[] = [];
