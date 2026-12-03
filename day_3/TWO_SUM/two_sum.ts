@@ -5,14 +5,54 @@
 // Input: nums = [2, 7, 11, 15], target = 9
 // Expected output: [0, 1]
 
-function sum(arr: number[]){
+function sum(arr: number[], target: number){
 
-    const non_distinct: Set<number> = new Set();
+    const indcs_nmbs: number[] = [];
 
-    for(let i: number = 0; i < arr.length; i++){
+    let isFound = false;
 
-        non_distinct.add(arr[i]);
+    for(let f_n: number = 0; f_n < arr.length; f_n++){
+
+        for(let s_n: number = 0; s_n < arr.length; s_n++){
+
+            if(s_n === f_n){
+
+                continue;
+
+            }
+
+            if((arr[f_n] + arr[s_n]) === target){
+
+                indcs_nmbs.push(f_n);
+
+                indcs_nmbs.push(s_n);
+
+                isFound = true;
+
+                break;
+
+            }
+
+        }
+
+        if(isFound){
+
+            break
+
+        }
+
+    }
+
+    if(indcs_nmbs.length){
+
+        return indcs_nmbs;
+
+    } else{
+
+        return "No 2 elements in the given array, can sum up to the target. Please try a different array";
 
     }
 
 }
+
+console.log(sum([2, 7, 11, 15], 9));
