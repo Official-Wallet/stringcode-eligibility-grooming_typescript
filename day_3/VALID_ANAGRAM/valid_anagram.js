@@ -4,36 +4,24 @@
 // Input: s = "listen", t = "silent"
 // Expected output: true
 function check_validity_anagram(f_s, s_s) {
-    let isValid_p = false;
+    let isValid_a = false;
     if (f_s.length !== s_s.length) {
-        return isValid_p;
+        return isValid_a;
     }
-    const f_s_char_count = {};
-    const s_s_char_count = {};
+    if (f_s.trim() === "" && s_s.trim() === "") {
+        isValid_a = true;
+        return isValid_a;
+    }
+    const char_count = {};
     for (let i = 0; i < f_s.length; i++) {
-        f_s_char_count[f_s[i]] = (f_s_char_count[f_s[i]] ?? 0) + 1;
+        char_count[f_s[i]] = (char_count[f_s[i]] ?? 0) + 1;
     }
     for (let i = 0; i < s_s.length; i++) {
-        s_s_char_count[s_s[i]] = (s_s_char_count[s_s[i]] ?? 0) + 1;
+        if (isNaN(char_count[s_s[i]]) || char_count[s_s[i]] === 0) {
+            return isValid_a;
+        }
+        char_count[s_s[i]]--;
     }
-    for (const L in f_s_char_count) {
-        if (f_s_char_count[L] === s_s_char_count[L]) {
-            isValid_p = true;
-        }
-        else {
-            isValid_p = false;
-            break;
-        }
-    }
-    for (const L in s_s_char_count) {
-        if (s_s_char_count[L] === f_s_char_count[L]) {
-            isValid_p = true;
-        }
-        else {
-            isValid_p = false;
-            break;
-        }
-    }
-    return isValid_p;
+    return isValid_a;
 }
-console.log(check_validity_anagram("listen", "silent"));
+console.log(check_validity_anagram("listent", "silesnt"));

@@ -6,47 +6,43 @@
 
 function check_validity_anagram(f_s: string, s_s: string): boolean{
 
-    let isValid_p: boolean = false;
+    let isValid_a: boolean = false;
 
     if(f_s.length !== s_s.length){
 
-        return isValid_p;
+        return isValid_a;
 
     }
 
-    const f_s_char_count: Record<string, number> = {}
+    if(f_s === "" && s_s === ""){
 
-    const s_s_char_count: Record<string, number> = {}
+        isValid_a = true;
+
+        return isValid_a;
+
+    }
+
+    const char_count: Record<string, number> = {}
 
     for(let i: number = 0; i < f_s.length; i++){
 
-        f_s_char_count[f_s[i]!] = (f_s_char_count[f_s[i]!] ?? 0) + 1;
+        char_count[f_s[i]!] = (char_count[f_s[i]!] ?? 0) + 1;
 
     }
 
     for(let i: number = 0; i < s_s.length; i++){
 
-        s_s_char_count[s_s[i]!] = (s_s_char_count[s_s[i]!] ?? 0) + 1;
+        if(isNaN(char_count[s_s[i]]) || char_count[s_s[i]] === 0){
 
-    }
-
-    for(const L in f_s_char_count){
-
-        if(f_s_char_count[L] === s_s_char_count[L]){
-
-            isValid_p = true;
-
-        } else {
-
-            isValid_p = false;
-
-            break;
+            return isValid_a;
 
         }
 
+        char_count[s_s[i]]--;
+
     }
 
-    return isValid_p;
+    return isValid_a;
 
 }
 
