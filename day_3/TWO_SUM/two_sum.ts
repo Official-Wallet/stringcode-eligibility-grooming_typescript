@@ -5,7 +5,7 @@
 // Input: nums = [2, 7, 11, 15], target = 9
 // Expected output: [0, 1]
 
-function sum(arr: number[], target: number){
+function sum(arr: number[], target: number): number[] | string{
 
     const indcs_nmbs: number[] = [];
 
@@ -13,7 +13,7 @@ function sum(arr: number[], target: number){
 
     for(let f_n: number = 0; f_n < arr.length; f_n++){
 
-        for(let s_n: number = 0; s_n < arr.length; s_n++){
+        for(let s_n: number = (f_n + 1); s_n < arr.length; s_n++){
 
             if(s_n === f_n){
 
