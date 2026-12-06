@@ -1,11 +1,17 @@
 {
+
   "name": "prl-typescript",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
+    
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev":"tsc day_3\\TWO_SUM\\two_sum.ts && node day_3\\TWO_SUM\\two_sum.js"
+
+    "day_4_rem-dup":"tsc day_4\\REMOVE_DUPLICATE\\remove_duplicate.ts && node day_4\\REMOVE_DUPLICATE\\remove_duplicate.js",
+    "day_4_CMW":"tsc day_4\\CONTAIN_MOST_WATER\\contain_most_water.ts && node day_4\\CONTAIN_MOST_WATER\\contain_most_water.js",
+    "day_4_TS":"tsc day_4\\THREE_SUM\\three_sum.ts && node day_4\\THREE_SUM\\three_sum.js"
+
   },
   "keywords": [],
   "author": "",
@@ -14,4 +20,5 @@
   "dependencies": {
     "typescript": "^6.0.3"
   }
+
 }
